@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTHENTIC MART — Trust · Buy · Enjoy</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --primary: #0f2942;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    .top-strip {
+      background: var(--primary);
+      color: #f8fafc;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 24px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .brand-sub { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 1.5px; }
+
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      max-width: 360px;
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 0 15px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn.auth { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.add-link { border-color: #0284c7; color: #0284c7; }
+    .pill-btn.bag { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .nav-bar {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-chip.active, .nav-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main { max-width: 1280px; margin: 24px auto; padding: 0 24px; }
+
+    .info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 41, 66, 0.08); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+    .badge-off { background: #dc2626; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .badge-season { background: #f1f5f9; color: var(--primary); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+    .wish-btn { background: none; border: none; font-size: 18px; cursor: pointer; }
+
+    .art-box {
+      background: #f8fafc;
+      border-radius: 10px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .cat-label { font-size: 11px; font-weight: 700; color: #0284c7; text-transform: uppercase; }
+    .prod-title { font-size: 16px; font-weight: 700; margin: 4px 0 8px; color: var(--primary); }
+
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .price-now { font-size: 19px; font-weight: 800; }
+    .price-mrp { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .price-note { font-size: 11px; color: var(--success); font-weight: 600; margin-bottom: 12px; }
+
+    .manual-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .input-wrap label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      background: #f8fafc;
+    }
+    .input-wrap input:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+    }
+    .btn-bag {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-buy {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-buy:hover { background: var(--accent-hover); }
+
+    /* Quick Jump Matrix */
+    .matrix-section {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .matrix-section h2 { font-size: 17px; color: var(--primary); margin-bottom: 14px; }
+    .matrix-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .matrix-row:last-child { border-bottom: none; }
+    .matrix-label { font-weight: 700; font-size: 13.5px; min-width: 145px; color: var(--primary); }
+    .jump-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .jump-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .policy-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .policy-section h2 { font-size: 18px; color: var(--primary); margin-bottom: 14px; }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .policy-card {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .policy-card h3 { font-size: 14px; color: var(--primary); margin-bottom: 6px; }
+    .policy-card p { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      margin-top: 32px;
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 22px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    footer strong { color: #fff; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .form-field { margin-bottom: 11px; }
+    .form-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .submit-auth {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0; right: -380px;
+      width: 360px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--surface);
+      box-shadow: -8px 0 24px rgba(0,0,0,0.15);
+      z-index: 100;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+    }
+    .drawer.open { right: 0; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 14px 0; }
+    .bag-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    🛡️ Zero Platform Fee · Direct Official Product Links · User Pays Official Store & Handles Return/Refund/Exchange Directly · 100% Original Code & SVG
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand" onclick="resetFilters()">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AUTHENTIC MART Logo">
+          <rect width="40" height="40" rx="10" fill="#0F2942"/>
+          <path d="M12 28L20 11L28 28H24.2L20 18.8L15.8 28H12Z" fill="#F97316"/>
+          <circle cx="20" cy="25.5" r="2.2" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <div class="brand-title">AUTHENTIC MART</div>
+          <div class="brand-sub">TRUST · BUY · ENJOY</div>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Men, Women, Girl, Child, Winter, Summer..." oninput="renderProducts()" />
+        <button onclick="renderProducts()">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <span id="userBadge" style="font-size:12.5px; font-weight:700; color:var(--primary); display:none;"></span>
+        <button class="pill-btn auth" id="authActionBtn" onclick="openAuthModal('signin')">🔐 Sign In / Sign Up</button>
+        <button class="pill-btn add-link" onclick="openBuilderModal()">＋ Add Affiliate Item</button>
+        <button class="pill-btn" onclick="toggleSavedFilter()">🤍 Saved (<span id="savedCount">0</span>)</button>
+        <button class="pill-btn bag" onclick="toggleDrawer(true)">🛍️ Bag (<span id="bagCount">0</span>) · ₹ <span id="bagTotal">0</span></button>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-chip active" onclick="applyQuickFilter('All', 'All', 'All', this)">🏠 All Store</button>
+      <button class="nav-chip" onclick="applyQuickFilter('Men', 'All', 'All', this)">👔 Men Page</button>
+      <button class="nav-chip" onclick="applyQuickFilter('Women', 'All', 'All', this)">👗 Women Page</button>
+      <button class="nav-chip" onclick="applyQuickFilter('Girl', 'All', 'All', this)">🎀 Girl Page</button>
+      <button class="nav-chip" onclick="applyQuickFilter('Child', 'All', 'All', this)">🧸 Child Page</button>
+      <button class="nav-chip" onclick="applyQuickFilter('All', 'Winter', 'All', this)">❄️ Winter Page</button>
+      <button class="nav-chip" onclick="applyQuickFilter('All', 'Summer', 'All', this)">☀️ Summer Page</button>
+      <button class="nav-chip" onclick="applyQuickFilter('All', 'All', 'Top Wear', this)">👕 Top Wear</button>
+      <button class="nav-chip" onclick="applyQuickFilter('All', 'All', 'Bottom Wear', this)">👖 Bottom Wear</button>
+      <button class="nav-chip" onclick="applyQuickFilter('All', 'All', 'Footwear', this)">👟 Footwear</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="info-banner">
+      <div><strong>Zero Platform Fee · Same Official Rate:</strong> Click <strong>Buy Now</strong> to go straight to that product's official page. You pay the official store directly and handle returns/refunds/exchanges yourself.</div>
+      <div><a href="#policies" style="color:#1d4ed8; font-weight:700;">Read Terms & Rights ↓</a></div>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group">
+        <select id="seasonFilter" onchange="renderProducts()">
+          <option value="All">All Seasons</option>
+          <option value="Summer">☀️ Summer</option>
+          <option value="Winter">❄️ Winter</option>
+        </select>
+        <select id="wearFilter" onchange="renderProducts()">
+          <option value="All">All Wear Types</option>
+          <option value="Top Wear">Top Wear</option>
+          <option value="Bottom Wear">Bottom Wear</option>
+          <option value="Footwear">Footwear</option>
+        </select>
+        <select id="sortFilter" onchange="renderProducts()">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+      <div id="resultCount" style="font-size:13px; font-weight:700; color:var(--muted);"></div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <section class="matrix-section">
+      <h2>🧭 Quick Jump to Dedicated Category Pages</h2>
+      <div class="matrix-row">
+        <span class="matrix-label">👔 Men's Section</span>
+        <button class="jump-btn" onclick="applyQuickFilter('Men', 'All', 'All')">All Men</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Men', 'Summer', 'All')">Men Summer</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Men', 'Winter', 'All')">Men Winter</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Men', 'All', 'Top Wear')">Men Top Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Men', 'All', 'Bottom Wear')">Men Bottom Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Men', 'All', 'Footwear')">Men Footwear</button>
+      </div>
+      <div class="matrix-row">
+        <span class="matrix-label">👗 Women's Section</span>
+        <button class="jump-btn" onclick="applyQuickFilter('Women', 'All', 'All')">All Women</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Women', 'Summer', 'All')">Women Summer</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Women', 'Winter', 'All')">Women Winter</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Women', 'All', 'Top Wear')">Women Top Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Women', 'All', 'Bottom Wear')">Women Bottom Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Women', 'All', 'Footwear')">Women Footwear</button>
+      </div>
+      <div class="matrix-row">
+        <span class="matrix-label">🎀 Girl's Section</span>
+        <button class="jump-btn" onclick="applyQuickFilter('Girl', 'All', 'All')">All Girl</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Girl', 'Summer', 'All')">Girl Summer</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Girl', 'Winter', 'All')">Girl Winter</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Girl', 'All', 'Top Wear')">Girl Top Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Girl', 'All', 'Bottom Wear')">Girl Bottom Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Girl', 'All', 'Footwear')">Girl Footwear</button>
+      </div>
+      <div class="matrix-row">
+        <span class="matrix-label">🧸 Child's Section</span>
+        <button class="jump-btn" onclick="applyQuickFilter('Child', 'All', 'All')">All Child</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Child', 'Summer', 'All')">Child Summer</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Child', 'Winter', 'All')">Child Winter</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Child', 'All', 'Top Wear')">Child Top Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Child', 'All', 'Bottom Wear')">Child Bottom Wear</button>
+        <button class="jump-btn" onclick="applyQuickFilter('Child', 'All', 'Footwear')">Child Footwear</button>
+      </div>
+    </section>
+
+    <section class="policy-section" id="policies">
+      <h2>⚖️ Terms, Commission Model, User Responsibility & Website Rights</h2>
+      <div class="policy-grid">
+        <div class="policy-card">
+          <h3>1. Zero Platform Fee & Commission Only</h3>
+          <p>We charge zero platform fee from buyers. Listed prices match the official merchant rate, and we earn only standard affiliate commission under applicable affiliate and trademark rules.</p>
+        </div>
+        <div class="policy-card">
+          <h3>2. Direct Bank Payment & Self Return/Exchange</h3>
+          <p>Users pay the official merchant directly via their bank/payment method and handle any return, refund, or exchange directly with the official store. We are not liable for order disputes.</p>
+        </div>
+        <div class="policy-card">
+          <h3>3. Free Cross-Browser Account Safety</h3>
+          <p>Free Sign Up & Sign In keeps user preferences safe without storing bank or card details here. Connect free Supabase Auth keys in script for multi-browser cloud login.</p>
+        </div>
+        <div class="policy-card">
+          <h3>4. Legal Manual Entry & Full Website Rights</h3>
+          <p>Adding affiliate links with manually typed size, colour, and offer details avoids unauthorized scraping or image copying. All custom code and SVG art belong to the website owner.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>© 2026 AUTHENTIC MART — All Rights Reserved.</strong></p>
+    <p style="margin-top:6px;">100% Original Copyright-Free Code & Custom Vector Graphics · Zero Platform Fee · Direct Official Product Links</p>
+  </footer>
+
+  <!-- Free Sign In / Sign Up Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="color:var(--primary);">Free Account Access</strong>
+        <button onclick="closeAuthModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tabSignin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="tab-btn" id="tabSignup" onclick="switchAuthTab('signup')">Free Sign Up</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-field" id="nameField" style="display:none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="Enter your name" />
+        </div>
+        <div class="form-field">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="authPassword">Password (min 6 chars)</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" />
+        </div>
+        <div id="authMsg" style="font-size:12px; color:#dc2626; margin-bottom:10px;"></div>
+        <button type="submit" class="submit-auth" id="authSubmitBtn">Sign In Safely</button>
+      </form>
+      <p style="font-size:11px; color:var(--muted); margin-top:10px;">
+        🔒 Safe account mode: No bank/card data is collected here. Passwords are hashed via SHA-256.
+      </p>
+    </div>
+  </div>
+
+  <!-- Add Affiliate Item Modal -->
+  <div class="modal-backdrop" id="builderModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong style="color:var(--primary);">Add Affiliate Link + Size, Colour & Offer</strong>
+        <button onclick="closeBuilderModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+
+      <form onsubmit="handleAddAffiliateItem(event)">
+        <div class="form-field">
+          <label for="newTitle">Product Name</label>
+          <input type="text" id="newTitle" required placeholder="e.g. Men Slim Cotton Shirt" />
+        </div>
+        <div class="form-field">
+          <label for="newUrl">Official Product Affiliate Link (https://...)</label>
+          <input type="url" id="newUrl" required placeholder="https://..." />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-field">
+            <label for="newSize">Size</label>
+            <input type="text" id="newSize" required placeholder="e.g. M, 30, 8" />
+          </div>
+          <div class="form-field">
+            <label for="newColor">Colour</label>
+            <input type="text" id="newColor" required placeholder="e.g. Navy Blue" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-field">
+            <label for="newOffer">Offer</label>
+            <input type="text" id="newOffer" required placeholder="e.g. 40% OFF" />
+          </div>
+          <div class="form-field">
+            <label for="newPrice">Official Price (₹)</label>
+            <input type="number" id="newPrice" required min="1" placeholder="1299" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <div class="form-field">
+            <label for="newCat">Category</label>
+            <select id="newCat">
+              <option>Men</option>
+              <option>Women</option>
+              <option>Girl</option>
+              <option>Child</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="newSeason">Season</label>
+            <select id="newSeason">
+              <option>Summer</option>
+              <option>Winter</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="newWear">Wear</label>
+            <select id="newWear">
+              <option>Top Wear</option>
+              <option>Bottom Wear</option>
+              <option>Footwear</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-auth">Add to Store</button>
+      </form>
+      <p style="font-size:11px; color:var(--muted); margin-top:10px;">
+        ⚖️ Legal note: Enter factual size, colour & offer details without copying third-party images/descriptions. Final price & offer apply on the official store.
+      </p>
+    </div>
+  </div>
+
+  <!-- Bag Drawer -->
+  <div class="drawer" id="bagDrawer">
+    <div class="drawer-header">
+      <strong>🛍️ Your Shopping Bag</strong>
+      <button onclick="toggleDrawer(false)" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <div class="drawer-items" id="bagItems"></div>
+    <div style="border-top:1px solid var(--border); padding-top:12px; font-size:12px; color:var(--muted);">
+      Zero platform fee. Click <strong>Buy Now</strong> to pay the official store directly and handle returns/refunds/exchanges yourself.
+    </div>
+  </div>
+
+  <script>
+    // Optional: Add free Supabase project URL & anon key below for cross-browser cloud login
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+
+    function getCustomSVG(type, color) {
+      if (type === "Top Wear") {
+        return `<svg width="90" height="90" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 22L40 16H56L66 22L78 34L68 44L62 38V78H34V38L28 44L18 34L30 22Z" fill="${color}" stroke="#0F2942" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M40 16C42 22 54 22 56 16" stroke="#0F2942" stroke-width="3"/>
+        </svg>`;
+      }
+      if (type === "Bottom Wear") {
+        return `<svg width="90" height="90" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 18H64L68 80H54L48 44L42 80H28L32 18Z" fill="${color}" stroke="#0F2942" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="32" y1="26" x2="64" y2="26" stroke="#0F2942" stroke-width="2.5"/>
+        </svg>`;
+      }
+      return `<svg width="90" height="90" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 58C20 48 34 46 44 38L54 46C64 48 76 52 76 62V68H20V58Z" fill="${color}" stroke="#0F2942" stroke-width="3" stroke-linejoin="round"/>
+        <line x1="20" y1="63" x2="76" y2="63" stroke="#FFFFFF" stroke-width="2.5"/>
+      </svg>`;
+    }
+
+    // Replace productUrl values below with each exact product's official link
+    let PRODUCTS = [
+      { id: 0, title: "Pure Linen Blend Shirt", category: "Men", season: "Summer", wear: "Top Wear", price: 1299, mrp: 2199, offerText: "41% OFF", defaultSize: "M", defaultColor: "Blue", colorHex: "#2563EB", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-1" },
+      { id: 1, title: "Structured Slim-Hem Jacket", category: "Men", season: "Winter", wear: "Top Wear", price: 1899, mrp: 3499, offerText: "46% OFF", defaultSize: "L", defaultColor: "Charcoal", colorHex: "#1E293B", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-2" },
+      { id: 2, title: "Tapered Stretch Chinos", category: "Men", season: "Summer", wear: "Bottom Wear", price: 1149, mrp: 1999, offerText: "43% OFF", defaultSize: "30", defaultColor: "Tan", colorHex: "#D97706", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-3" },
+      { id: 3, title: "Court Cushion Low Sneakers", category: "Men", season: "Winter", wear: "Footwear", price: 1499, mrp: 2799, offerText: "46% OFF", defaultSize: "8", defaultColor: "Sky", colorHex: "#0284C7", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-4" },
+      { id: 4, title: "Straight Cotton Festive Kurta", category: "Women", season: "Summer", wear: "Top Wear", price: 899, mrp: 1799, offerText: "50% OFF", defaultSize: "M", defaultColor: "Rose", colorHex: "#E11D48", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-5" },
+      { id: 5, title: "Merino Knit Winter Cardigan", category: "Women", season: "Winter", wear: "Top Wear", price: 1599, mrp: 2899, offerText: "45% OFF", defaultSize: "S", defaultColor: "Violet", colorHex: "#7C3AED", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-6" },
+      { id: 6, title: "High-Rise Relaxed Trousers", category: "Women", season: "Summer", wear: "Bottom Wear", price: 1099, mrp: 1999, offerText: "45% OFF", defaultSize: "28", defaultColor: "Teal", colorHex: "#0D9488", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-7" },
+      { id: 7, title: "Soft-Step Block Heel Mules", category: "Women", season: "Winter", wear: "Footwear", price: 999, mrp: 1899, offerText: "47% OFF", defaultSize: "6", defaultColor: "Magenta", colorHex: "#DB2777", productUrl: "file:///C:/Users/shash/Searches/authentic-mart-v2.html#store-8" }
+    ];
+
+    let activeCategory = "All";
+    let showSavedOnly = false;
+    let savedIds = new Set();
+    let bagItems = [];
+    let authMode = "signin";
+    let currentUser = JSON.parse(localStorage.getItem("am_session_user") || "null");
+
+    async function hashPassword(pass) {
+      const data = new TextEncoder().encode(pass);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById("userBadge");
+      const btn = document.getElementById("authActionBtn");
+      if (currentUser) {
+        badge.style.display = "inline";
+        badge.textContent = `👤 ${currentUser.name || currentUser.email}`;
+        btn.textContent = "Sign Out";
+        btn.onclick = handleSignOut;
+      } else {
+        badge.style.display = "none";
+        btn.textContent = "🔐 Sign In / Sign Up";
+        btn.onclick = () => openAuthModal("signin");
+      }
+    }
+
+    function openAuthModal(mode) {
+      switchAuthTab(mode);
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabSignin").classList.toggle("active", mode === "signin");
+      document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("nameField").style.display = mode === "signup" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "signup" ? "Create Free Account" : "Sign In Safely";
+      document.getElementById("authMsg").textContent = "";
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPassword").value;
+      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+      const msgEl = document.getElementById("authMsg");
+
+      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        const endpoint = authMode === "signup"
+          ? `${SUPABASE_URL}/auth/v1/signup`
+          : `${SUPABASE_URL}/auth/v1/token?grant_type=password`;
+        const body = authMode === "signup"
+          ? { email, password: pass, data: { full_name: name } }
+          : { email, password: pass };
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msgEl.textContent = data.msg || data.error_description || "Authentication failed.";
+          return;
+        }
+        const userObj = data.user || data;
+        currentUser = {
+          name: userObj.user_metadata?.full_name || name,
+          email: userObj.email || email
+        };
+        localStorage.setItem("am_session_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeAuthModal();
+        return;
+      }
+
+      const passHash = await hashPassword(pass);
+      const users = JSON.parse(localStorage.getItem("am_users") || "{}");
+
+      if (authMode === "signup") {
+        if (users[email]) {
+          msgEl.textContent = "Account already exists with this email. Please Sign In.";
+          return;
+        }
+        users[email] = { name, email, passHash };
+        localStorage.setItem("am_users", JSON.stringify(users));
+        currentUser = { name, email };
+        localStorage.setItem("am_session_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeAuthModal();
+      } else {
+        const found = users[email];
+        if (!found || found.passHash !== passHash) {
+          msgEl.textContent = "Invalid email or password.";
+          return;
+        }
+        currentUser = { name: found.name, email: found.email };
+        localStorage.setItem("am_session_user", JSON.stringify(currentUser));
+        updateAuthUI();
+        closeAuthModal();
+      }
+    }
+
+    function handleSignOut() {
+      currentUser = null;
+      localStorage.removeItem("am_session_user");
+      updateAuthUI();
+    }
+
+    function openBuilderModal() {
+      document.getElementById("builderModal").classList.add("open");
+    }
+
+    function closeBuilderModal() {
+      document.getElementById("builderModal").classList.remove("open");
+    }
+
+    function handleAddAffiliateItem(e) {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const productUrl = document.getElementById("newUrl").value.trim();
+      const defaultSize = document.getElementById("newSize").value.trim();
+      const defaultColor = document.getElementById("newColor").value.trim();
+      const offerText = document.getElementById("newOffer").value.trim();
+      const price = Number(document.getElementById("newPrice").value);
+      const category = document.getElementById("newCat").value;
+      const season = document.getElementById("newSeason").value;
+      const wear = document.getElementById("newWear").value;
+
+      PRODUCTS.unshift({
+        id: Date.now(),
+        title,
+        category,
+        season,
+        wear,
+        price,
+        mrp: null,
+        offerText,
+        defaultSize,
+        defaultColor,
+        colorHex: "#0F2942",
+        productUrl
+      });
+
+      renderProducts();
+      closeBuilderModal();
+      e.target.reset();
+    }
+
+    function applyQuickFilter(cat, season, wear, btn) {
+      activeCategory = cat;
+      showSavedOnly = false;
+      document.getElementById("seasonFilter").value = season;
+      document.getElementById("wearFilter").value = wear;
+      if (btn) {
+        document.querySelectorAll(".nav-chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      renderProducts();
+      document.getElementById("productGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      showSavedOnly = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("seasonFilter").value = "All";
+      document.getElementById("wearFilter").value = "All";
+      document.getElementById("sortFilter").value = "featured";
+      renderProducts();
+    }
+
+    function toggleSavedFilter() {
+      showSavedOnly = !showSavedOnly;
+      renderProducts();
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      document.getElementById("savedCount").textContent = savedIds.size;
+      renderProducts();
+    }
+
+    function addToBag(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      const customSize = document.getElementById(`size-${id}`).value.trim() || prod.defaultSize || "Manual not entered";
+      const customColor = document.getElementById(`color-${id}`).value.trim() || prod.defaultColor || "Manual not entered";
+
+      bagItems.push({ ...prod, chosenSize: customSize, chosenColor: customColor });
+      updateBagStats();
+      renderBag();
+      toggleDrawer(true);
+    }
+
+    function removeBagItem(idx) {
+      bagItems.splice(idx, 1);
+      updateBagStats();
+      renderBag();
+    }
+
+    function updateBagStats() {
+      document.getElementById("bagCount").textContent = bagItems.length;
+      const total = bagItems.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      document.getElementById("bagTotal").textContent = total;
+    }
+
+    function renderBag() {
+      const el = document.getElementById("bagItems");
+      if (bagItems.length === 0) {
+        el.innerHTML = `<p style="color:var(--muted); font-size:13px;">Your shopping bag is empty.</p>`;
+        return;
+      }
+      el.innerHTML = bagItems.map((item, idx) => `
+        <div class="bag-item">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>${item.title}</span>
+            <button onclick="removeBagItem(${idx})" style="border:none; background:none; color:#dc2626; cursor:pointer;">✕</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0;">
+            Size: <strong>${item.chosenSize}</strong> · Colour: <strong>${item.chosenColor}</strong> · Offer: <strong>${item.offerText || "Official"}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+            <strong>₹${item.price}</strong>
+            <a href="${item.productUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-buy" style="padding:6px 12px; font-size:12px;">Buy Now</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("bagDrawer").classList.toggle("open", open);
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const season = document.getElementById("seasonFilter").value;
+      const wear = document.getElementById("wearFilter").value;
+      const sort = document.getElementById("sortFilter").value;
+
+      let filtered = PRODUCTS.filter(p => {
+        if (showSavedOnly && !savedIds.has(p.id)) return false;
+        if (activeCategory !== "All" && p.category !== activeCategory) return false;
+        if (season !== "All" && p.season !== season) return false;
+        if (wear !== "All" && p.wear !== wear) return false;
+        if (query && !`${p.title} ${p.category} ${p.season} ${p.wear} ${p.offerText || ""}`.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+      document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${PRODUCTS.length} Verified Products`;
+      const grid = document.getElementById("productGrid");
+
+      grid.innerHTML = filtered.map(p => {
+        const offerBadge = p.offerText || (p.mrp ? `${Math.round(((p.mrp - p.price) / p.mrp) * 100)}% OFF` : "OFFICIAL DEAL");
+        const isSaved = savedIds.has(p.id);
+        return `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge-off">${offerBadge}</span>
+                <span class="badge-season">${p.season === "Summer" ? "☀️" : "❄️"} ${p.season}</span>
+                <button class="wish-btn" onclick="toggleSave(${p.id})" title="Save">${isSaved ? "❤️" : "🤍"}</button>
+              </div>
+              <div class="art-box">${getCustomSVG(p.wear, p.colorHex)}</div>
+              <div class="cat-label">${p.category} · ${p.wear}</div>
+              <div class="prod-title">${p.title}</div>
+              <div class="price-row">
+                <span class="price-now">₹${p.price}</span>
+                ${p.mrp ? `<span class="price-mrp">₹${p.mrp}</span>` : ""}
+              </div>
+              <div class="price-note">✓ Zero platform fee · Same official rate</div>
+              <div class="manual-inputs">
+                <div class="input-wrap">
+                  <label for="size-${p.id}">Size</label>
+                  <input type="text" id="size-${p.id}" value="${p.defaultSize || ""}" placeholder="e.g. S, M, 28, 8" />
+                </div>
+                <div class="input-wrap">
+                  <label for="color-${p.id}">Colour</label>
+                  <input type="text" id="color-${p.id}" value="${p.defaultColor || ""}" placeholder="e.g. Blue, Black" />
+                </div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-bag" onclick="addToBag(${p.id})">+ Add Bag</button>
+              <a href="${p.productUrl}" target="_blank" rel="nofollow sponsored noopener" class="btn-buy">Buy Now</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    updateAuthUI();
+    updateBagStats();
+    renderProducts();
+    renderBag();
+  </script>
+</body>
+</html>
